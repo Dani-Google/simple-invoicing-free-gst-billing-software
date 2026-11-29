@@ -3,6 +3,14 @@ import type { CompanyProfile } from '../types/api';
 
 export const COMPANY_SETUP_PATH = '/settings/company?setup=required';
 export const COMPANY_ADDRESS_PATH = '/settings/company?focus=address';
+export const COMPANY_GSTIN_PATH = '/settings/company?focus=gstin';
+/** Which settings field a `?focus=` link asks for, if any. */
+export type CompanyFocusTarget = 'gstin' | 'address';
+
+export function resolveCompanyFocusTarget(focus: string | null): CompanyFocusTarget | null {
+  if (focus === 'gstin' || focus === 'address') return focus;
+  return null;
+}
 
 export function hasCompanyAddress(company: Pick<CompanyProfile, 'address'> | null | undefined): boolean {
   return Boolean(company?.address?.trim());
