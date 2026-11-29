@@ -1,6 +1,6 @@
 import { describe, expect, it, test } from 'vitest';
 import type { CompanyProfile } from '../types/api';
-import { clearSetupDraft, companyFormCurrency, hasCompanyAddress, isCompanyConfigured, missingCompanyFields, isCompanyFormDirty, isCompanySetupRequired, pickSetupNamePrefill, readSetupDraft, setupRouteAction, writeSetupDraft } from './companySetup';
+import { clearSetupDraft, companyFormCurrency, hasCompanyAddress, isCompanyConfigured, missingCompanyFields, isCompanyFormDirty, isCompanySetupRequired, pickSetupNamePrefill, readSetupDraft, resolveCompanyFocusTarget, setupRouteAction, writeSetupDraft } from './companySetup';
 
 describe('company form currency', () => {
   test.each([null, undefined, ''])('defaults a missing currency (%s) to INR', (currency) => {
@@ -188,5 +188,21 @@ describe('setupRouteAction (the setup-only frame)', () => {
   it('leaves every page in the normal app once a company exists', () => {
     expect(setupRouteAction('frame', false)).toBe('app');
     expect(setupRouteAction('redirect', false)).toBe('app');
+  });
+});
+
+
+describe('resolveCompanyFocusTarget', () => {
+  test('returns gstin for ?focus=gstin', () => {
+    expect(resolveCompanyFocusTarget('gstin')).toBe('gstin');
+  });
+  test('returns address for ?focus=address', () => {
+    expect(resolveCompanyFocusTarget('address')).toBe('address');
+  });
+  test('returns null for a missing focus value', () => {
+    expect(resolveCompanyFocusTarget(null)).toBeNull();
+  });
+  test('returns null for an unknown focus value', () => {
+    expect(resolveCompanyFocusTarget('bogus')).toBeNull();
   });
 });
