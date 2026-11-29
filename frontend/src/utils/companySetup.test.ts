@@ -191,7 +191,6 @@ describe('setupRouteAction (the setup-only frame)', () => {
   });
 });
 
-
 describe('resolveCompanyFocusTarget', () => {
   test('returns gstin for ?focus=gstin', () => {
     expect(resolveCompanyFocusTarget('gstin')).toBe('gstin');
