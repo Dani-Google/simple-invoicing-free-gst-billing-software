@@ -12,6 +12,7 @@ import type { CompanyProfile, Gstr1Summary, Gstr1ValidationError, Gstr1Validatio
 import formatCurrency from '../utils/formatting';
 import { defaultFilingPeriod } from '../utils/dateRanges';
 import { zeroRateSalesNote } from '../utils/gstr1Notes';
+import { COMPANY_GSTIN_PATH } from '../utils/companySetup';
 import { worksheetPresets } from '../features/gstr3b/period';
 
 type Gstr1Step = 'select-period' | 'validate' | 'summary';
@@ -375,7 +376,7 @@ export function Gstr1ValidationIssues({ errors }: { errors: Gstr1ValidationError
       {companyIssue ? (
         <div className="form-error" role="alert">
           <div>{companyIssue.message}</div>
-          <Link to="/settings/company?focus=gstin" className="link-button link-button--tap">
+          <Link to={COMPANY_GSTIN_PATH} className="link-button link-button--tap">
             Open company settings →
           </Link>
         </div>
